@@ -22,8 +22,9 @@
       </section>
     </section>
 
-    <article class="article">
+    <article class="article panel body">
       <header class="article-header">
+        
         <h1 title="{{article.title}}" class="article-title">
           {{article.title}}
           {{#if article.internal}}
@@ -73,6 +74,18 @@
               {{/each}}
             </ul>
           </div>
+
+          {{#if article.labels}}
+            <div class="tags">
+              <h2>Tags:</h2>
+              <ul class="tags-list">
+                {{#each article.labels}}
+                  <li class="tag">{{identifier}}</li>
+                {{/each}}
+              </ul>
+            </div>  
+          {{/if}}
+
         </div>
       </section>
 

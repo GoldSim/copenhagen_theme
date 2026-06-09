@@ -1,15 +1,30 @@
 <header class="header">
-  <div class="logo">
+
+  <div class="logo align-center">
     {{#link 'help_center'}}
-      <img src="{{settings.logo}}" alt="{{t 'logo'}}">
+      <img src="{{settings.logo}}" alt="{{help_center.name}}">
+      <span class="logotype">Help Center</span>
     {{/link}}
   </div>
-  <div class="nav-wrapper">
-    <span class="icon-menu"></span>
-    <nav class="user-nav" id="user-nav">
-      {{link 'community'}}
-      {{link 'new_request' class='submit-a-request'}}
-    </nav>
-    {{user_info}}
-  </div>
+
 </header>
+
+<div class="nav-wrapper">
+  <!-- <span class="icon-menu"></span> -->
+  <div class="container">
+    <div class="row">
+      <div class="col-md">
+        <nav class="user-nav" id="user-nav">
+          <ul role="menubar">
+            <!-- <li role="menuitem">{{link 'new_request' class='submit-a-request'}}</li> -->
+            <li role="menuitem"><a href="https://www.goldsim.com">GoldSim.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="col-md align-right">
+        {{user_info}}
+        {{link 'new_request' class='button submit-a-request'}}
+      </div>
+    </div>
+  </div>
+</div>

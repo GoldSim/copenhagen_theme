@@ -21,24 +21,28 @@
       </header>
 
 
-      {{#if section.articles}}
-        <ul class="article-list">
-          {{#each section.articles}}
-            <li class="article-list-item {{#if promoted}} article-promoted{{/if}}">
-              {{#if promoted}}
-                <span data-title="{{t 'promoted'}}" class="icon-star"></span>
-              {{/if}}
-              <a href="{{url}}" class="article-list-link">{{title}}</a>
-            </li>
-          {{/each}}
-        </ul>
-      {{else}}
-        <i class="section-empty">
-          <a href="{{section.url}}">{{t 'empty'}}</a>
-        </i>
-      {{/if}}
+      <div class="panel body">
+        {{#if section.articles}}
+          <h1>Articles</h1>
+          <ul class="article-list">
+            {{#each section.articles}}
+              <li class="article-list-item {{#if promoted}} article-promoted{{/if}}">
+                {{#if promoted}}
+                  <span data-title="{{t 'promoted'}}" class="icon-star"></span>
+                {{/if}}
+                <a href="{{url}}" class="article-list-link">{{title}}</a>
+              </li>
+            {{/each}}
+          </ul>
+        {{else}}
+          <i class="section-empty">
+            <a href="{{section.url}}">{{t 'empty'}}</a>
+          </i>
+        {{/if}}
 
-      {{pagination}}
+        {{pagination}}
+      </div>
+
     </section>
   </div>
 </div>

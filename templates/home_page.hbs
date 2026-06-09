@@ -5,65 +5,169 @@
 </section>
 
 <div class="container">
-  <section class="section knowledge-base">
-    <section class="categories blocks">
-      <ul class="blocks-list">
-        {{#each categories}}
-          {{#if ../has_multiple_categories}}
-            <li class="blocks-item">
-              <a href='{{url}}' class="blocks-item-link">
-                <h4 class="blocks-item-title">{{name}}</h4>
-                <p class="blocks-item-description">{{excerpt description}}</p>
+  <div class="row">
+    <div class="col-sm-12 col-md-7">
+      <section class="section knowledge-base">
+
+        <nav class="categories blocks">
+          <ul class="home category-listX blocks-list">
+            {{#each categories}}
+              {{#if ../has_multiple_categories}}
+                {{#is id 202547407}}
+                  <li id="article_category_{{id}}" class="blocks-item license">
+                    <a href='{{url}}' class="blocks-item-link">
+                      <span class="blocks-item-title">{{name}}</span>
+                      <!-- <p class="blocks-item-description">{{excerpt description}}</p> -->
+                    </a>
+                  </li>
+                {{else}}{{#is id 202545617}}
+                  <li id="article_category_{{id}}" class="blocks-item webinar">
+                    <a href="{{url}}" class="blocks-item-link">
+                      <span class="blocks-item-title">{{name}}</span>
+                    </a>
+                  </li>
+                {{else}}{{#is id 202696198}}
+                  <li id="article_category_{{id}}" class="blocks-item modeling">
+                    <a href="{{url}}" class="blocks-item-link">
+                      <span class="blocks-item-title">{{name}}</span>
+                    </a>
+                  </li>
+                {{else}}{{#is id 115000592267}}  
+                  <li id="article_category_{{id}}" class="blocks-item applications">
+                    <a href="{{url}}" class="blocks-item-link">
+                      <span class="blocks-item-title">{{name}}</span>
+                    </a>
+                  </li>
+                {{else}}{{#is id 360001450373}}
+                   <li id="article_category_{{id}}" class="blocks-item tutorials">
+                    <a href="{{url}}" class="blocks-item-link">
+                      <span class="blocks-item-title">{{name}}</span>
+                    </a>
+                   </li>
+                {{else}}{{#is id 202093868}}
+                {{else}}{{#is id 202612877}}
+                {{else}}
+                  <li id="article_category_{{id}}" class="blocks-item general">
+                    <a href="{{url}}" class="blocks-item-link">
+                      <span class="blocks-item-title">{{name}}</span>
+                    </a>
+                  </li>
+                {{/is}}{{/is}}{{/is}}{{/is}}{{/is}}{{/is}}{{/is}}
+              {{else}}
+                {{#each sections}}
+                  <li class="blocks-item {{#if internal}}blocks-item-internal{{/if}}">
+                    <a href='{{url}}' class="blocks-item-link">
+                      <span class="blocks-item-title">
+                        {{name}}
+                        {{#if internal}}
+                          <span class="icon-lock" title="{{t 'internal'}}"></span>
+                        {{/if}}
+                      </span>
+                      <p class="blocks-item-description">{{excerpt description}}</p>
+                    </a>
+                  </li>
+                {{/each}}
+              {{/if}}
+            {{/each}}
+            <li id="category_contact" class="blocks-item contact">
+              <a href="/hc/en-us/requests/new" class="blocks-item-link">
+                <span class="blocks-item-title">Contact Us</span>
               </a>
             </li>
-          {{else}}
-            {{#each sections}}
-              <li class="blocks-item {{#if internal}}blocks-item-internal{{/if}}">
-                <a href='{{url}}' class="blocks-item-link">
-                  <h4 class="blocks-item-title">
-                    {{name}}
-                    {{#if internal}}
-                      <span class="icon-lock" title="{{t 'internal'}}"></span>
-                    {{/if}}
-                  </h4>
-                  <p class="blocks-item-description">{{excerpt description}}</p>
+          </ul>
+          <!-- {{pagination}} -->
+        </nav>
+
+      </section>
+      
+      <section class="section manager-only articles">
+        <header>  
+          <h1>Administrative Articles</h1>
+        </header>
+        <ul class="home blocks-list">
+          {{#each categories}}
+            {{#is id 202093868}}
+              <li id="article_category_{{id}}" class="blocks-item blocks-item-internal general">
+                <a href="{{url}}" class="blocks-item-link">
+                  <span class="blocks-item-title">{{name}}</span>
+                  <span class="icon-lock" title="{{t 'internal'}}"></span>
+                </a>
+              </li>
+            {{else}}
+              {{#is id 202612877}}
+              <li id="article_category_{{id}}" class="blocks-item blocks-item-internal general">
+                <a href="{{url}}" class="blocks-item-link">
+                  <span class="blocks-item-title">{{name}}</span>
+                  <span class="icon-lock" title="{{t 'internal'}}"></span>
+                </a>
+              </li>
+                {{else}}
+              {{/is}}
+            {{/is}}
+          {{/each}}
+        </ul>
+      </section>  
+
+      {{#if promoted_articles}}
+        <!--
+        <section class="articles">
+          <h3>{{t 'promoted_articles'}}</h3>
+          <ul class="article-list promoted-articles">
+            {{#each promoted_articles}}
+              <li class="promoted-articles-item">
+                <a href="{{url}}">
+                  {{title}}
                 </a>
               </li>
             {{/each}}
-          {{/if}}
-        {{/each}}
-      </ul>
-      {{pagination}}
-    </section>
+          </ul>
+        </section>
+        -->
+      {{/if}}
 
-    {{#if promoted_articles}}
-      <section class="articles">
-        <h3>{{t 'promoted_articles'}}</h3>
-        <ul class="article-list promoted-articles">
-          {{#each promoted_articles}}
-            <li class="promoted-articles-item">
-              <a href="{{url}}">
-                {{title}}
-              </a>
-            </li>
-          {{/each}}
+      <section class="resources">
+        <header>
+          <h1>Other GoldSim Resources</h1>
+          <p class="subtitle">GoldSim resources (that are not in the Help Center) include:</p>
+        </header>
+        <ul>
+          <li class="course">
+            <h2 class="link"><a href="https://www.goldsim.com/Courses" target="_blank">GoldSim Courses</a></h2>
+            <p>The best way to learn GoldSim is to take a free online training Course. GoldSim provides two self-paced Courses. The first Course provides an <a href="https://www.goldsim.com/Courses/BasicGoldSim/" target="_blank">introduction to the basic GoldSim framework</a> (for any type of application). It covers all the key features of GoldSim required for you to start building complex models. Once you have taken the introductory Course, if you are interested in contaminant transport modeling, you can take the separate <a href="https://www.goldsim.com/Courses/ContaminantTransport/" target="_blank">Contaminant Transport Module Course</a>.  </p>
+          </li>
+          <li class="blog">
+            <h2 class="link"><a href="http://blog.goldsim.com/" target="_blank">Blog</a></h2>
+            <p>An informal mechanism for GoldSim staff to share knowledge, highlight advanced (and perhaps overlooked) GoldSim features, discuss interesting applications, and keep you abreast of our plans for further GoldSim developments.</p>
+          </li>
+          <li class="help">
+            <h2 class="link"><a href="http://www.goldsim.com/help/" target="_blank">GoldSim Help</a></h2>
+            <p>Provides a complete description of the features and capabilities of GoldSim.</p>
+          </li> 
         </ul>
       </section>
-    {{/if}}
-  </section>
 
-  {{#if help_center.community_enabled}}
-    <section class="section community">
-      <h2>{{t 'community'}}</h2>
-      {{#link 'community' class='community-link'}}
-        {{t 'join_conversation'}}
-      {{/link}}
+    </div>
+    <div class="col-sm-12 col-md-5">
 
-      <div class="community-image"></div>
-    </section>
-  {{/if}}
+      <div class="community-wrapper">
+        {{#if help_center.community_enabled}}
+          <section class="section community">
+            <h1>{{t 'community'}}<br/>Forum</h1>
+            {{#link 'community' class='community-link'}}
+              {{t 'join_conversation'}}
+            {{/link}}
 
-  <section class="section activity">
-    {{recent_activity}}
-  </section>
+            <!-- <div class="community-image"></div> -->
+          </section>
+        {{/if}}
+
+        <hr />
+
+        <section class="section activity">
+          {{recent_activity scope='community'}}
+        </section>
+      </div>
+
+    </div>
+  </div>
 </div>

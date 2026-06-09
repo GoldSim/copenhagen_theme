@@ -106,4 +106,34 @@ $(document).ready(function() {
     var isExpanded = this.getAttribute("aria-expanded") === "true";
     this.setAttribute("aria-expanded", !isExpanded);
   });
+
+  /**
+   * Handle role-based content display
+   */
+  if (HelpCenter.user.role=="manager"){
+    $(".manager-only").show();
+  }
+
+  /**
+   * Customize Recent Activity list
+   */
+  $('h2.recent-activity-header').text('Recent Activity');
+  setTimeout(function() {
+    $('a.recent-activity-item-parent, a.recent-activity-item-link').append('<br/>');
+  },450);
+
+  /**
+   * Ensure the copyright information in the footer displays the current year
+   */
+  var currentYear = (new Date()).getFullYear();
+  $('.copyright span.year').text(currentYear);
+  
+  /**
+   * Allow html markup in category description
+   */
+  $(".page-header-description").html($(".page-header-description").text());
+  $(".category-description").html($(".category-description").text());
+  $(".section-description").html($(".section-description").text());
+  
+  
 });
